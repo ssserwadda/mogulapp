@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Leases</h2>
+<ul class="list">
+  {% for l in leases %}
+    <li>{{ l.tenant }} — {{ l.unit }} — {{ l.start_date }} to {{ l.end_date|default:"" }} — {{ l.status }}</li>
+  {% empty %}
+    <li>No leases yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

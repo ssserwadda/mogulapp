@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="grid">
+  <div class="card"><div class="k">Properties</div><div class="v">{{ property_count }}</div></div>
+  <div class="card"><div class="k">Units</div><div class="v">{{ unit_count }}</div></div>
+  <div class="card"><div class="k">Tenants</div><div class="v">{{ tenant_count }}</div></div>
+  <div class="card"><div class="k">Active Leases</div><div class="v">{{ active_leases }}</div></div>
+  <div class="card"><div class="k">Payments (All)</div><div class="v">{{ payments_month }}</div></div>
+  <div class="card"><div class="k">Open Work Orders</div><div class="v">{{ open_workorders }}</div></div>
+</div>
+{% endblock %}

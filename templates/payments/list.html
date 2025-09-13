@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Payments</h2>
+<ul class="list">
+  {% for p in payments %}
+    <li>{{ p.date }} — {{ p.lease.tenant }} — {{ p.amount }} — {{ p.method }} — {{ p.reference }}</li>
+  {% empty %}
+    <li>No payments yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

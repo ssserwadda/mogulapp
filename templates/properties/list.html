@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Properties</h2>
+{% for p in properties %}
+  <div class="card">
+    <h3>{{ p.name }}</h3>
+    <p>{{ p.address }}, {{ p.city }}, {{ p.country }}</p>
+    <details>
+      <summary>{{ p.units.count }} Units</summary>
+      <ul>
+        {% for u in p.units.all %}
+          <li>#{{ u.unit_number }} — {{ u.bedrooms }}bd/{{ u.bathrooms }}ba — {{ u.rent_amount }} — {% if u.is_occupied %}Occupied{% else %}Vacant{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </details>
+  </div>
+{% empty %}
+  <p>No properties yet.</p>
+{% endfor %}
+{% endblock %}

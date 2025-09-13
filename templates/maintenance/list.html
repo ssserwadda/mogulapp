@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Work Orders</h2>
+<ul class="list">
+  {% for w in workorders %}
+    <li>{{ w.title }} — {{ w.unit }} — {{ w.status }} — P{{ w.priority }}</li>
+  {% empty %}
+    <li>No work orders yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Tenants</h2>
+<ul class="list">
+  {% for t in tenants %}
+    <li>{{ t.first_name }} {{ t.last_name }} — {{ t.email }} — {{ t.phone }}</li>
+  {% empty %}
+    <li>No tenants yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

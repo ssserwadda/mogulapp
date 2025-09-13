@@ -1,0 +1,46 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MogulApp</title>
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <h1><a href="{% url 'dashboard:index' %}">MogulApp</a></h1>
+    <nav>
+      <a href="{% url 'properties:list' %}">Properties</a>
+      <a href="{% url 'tenants:list' %}">Tenants</a>
+      <a href="{% url 'leases:list' %}">Leases</a>
+      <a href="{% url 'payments:list' %}">Payments</a>
+      <a href="{% url 'maintenance:list' %}">Maintenance</a>
+
+      {% if user.is_authenticated %}
+        <a href="{% url 'password_change' %}">Change Password</a>
+        <form method="post" action="{% url 'logout' %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit" class="linklike">Logout</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'dashboard:signup' %}">Sign up</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="container">
+    {% if messages %}
+      <div class="card" style="margin-bottom:12px;">
+        {% for message in messages %}
+          <div>{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">© {% now "Y" %} MogulApp</footer>
+</body>
+</html>
